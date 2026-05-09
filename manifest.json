@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Golf Gear Lookup",
+  "version": "0.1.0",
+  "description": "Auto-research golf clubs from supported retailer pages with curated reviews, forum threads, and video tests.",
+  "minimum_chrome_version": "114",
+  "permissions": ["sidePanel", "storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://*.2ndswing.com/*",
+    "https://*.globalgolf.com/*",
+    "https://*.pgatoursuperstore.com/*",
+    "https://*.golfgalaxy.com/*",
+    "https://*.amazon.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "action": {
+    "default_title": "Golf Gear Lookup"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.2ndswing.com/*",
+        "https://*.globalgolf.com/*",
+        "https://*.pgatoursuperstore.com/*",
+        "https://*.golfgalaxy.com/*",
+        "https://*.amazon.com/*"
+      ],
+      "js": [
+        "content/parsers/_common.js",
+        "content/parsers/secondswing.js",
+        "content/parsers/globalgolf.js",
+        "content/parsers/pgatoursuperstore.js",
+        "content/parsers/golfgalaxy.js",
+        "content/parsers/amazon.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

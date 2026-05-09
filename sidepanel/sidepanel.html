@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Golf Gear Lookup</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="brand">Golf Gear Lookup</h1>
+    </header>
+
+    <main id="main">
+      <section id="empty" class="state">
+        <h2>No club detected</h2>
+        <p>Open a product page on a supported retailer and the research links will appear here.</p>
+        <h3 class="section-heading">Supported retailers</h3>
+        <ul class="supported">
+          <li><strong>2nd Swing</strong> — fully supported</li>
+          <li>Global Golf — coming soon</li>
+          <li>PGA Tour Superstore — coming soon</li>
+          <li>Golf Galaxy — coming soon</li>
+          <li>Amazon (golf clubs) — coming soon</li>
+        </ul>
+
+        <h3 class="section-heading">Saved comparisons</h3>
+        <ul class="saved" id="savedEmpty"></ul>
+      </section>
+
+      <section id="product" class="state hidden">
+        <div class="product-card">
+          <div class="club-meta" id="clubMeta"></div>
+          <h2 class="club-name" id="clubName"></h2>
+          <div class="retailer" id="retailer"></div>
+        </div>
+
+        <div class="actions">
+          <button id="saveBtn" class="btn primary">Save for Comparison</button>
+        </div>
+
+        <h3 class="section-heading">Research</h3>
+        <ul class="links" id="links"></ul>
+
+        <h3 class="section-heading">Saved comparisons</h3>
+        <ul class="saved" id="saved"></ul>
+      </section>
+    </main>
+
+    <script src="../lib/searchUrls.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
